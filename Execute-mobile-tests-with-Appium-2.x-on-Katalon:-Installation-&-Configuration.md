@@ -57,7 +57,7 @@ In the System Environment variables, need to set
 
 ```powershell
 setx /M APPIUM_HOME "C:\Softwares\appium"
-setx /M PATH "%PATH%;%APPIUM_HOME%\node_modules\.bin"
+setx /M PATH "%PATH%;%APPIUM_HOME%\node_modules\.bin\"
 ```
 
 ### Appium drivers
@@ -82,11 +82,19 @@ In the System Environment variables, need to set
 
 ```powershell
 setx /M ANDROID_HOME "C:\Users\%USERNAME%\AppData\Local\Android\Sdk"
-setx /M PATH "%PATH%;%ANDROID_HOME%\build-tools\34.0.0;%ANDROID_HOME%\emulator;%ANDROID_HOME%\platform-tools;%ANDROID_HOME%\tools;%ANDROID_HOME%\tools\bin
+setx /M PATH "%PATH%;%ANDROID_HOME%\build-tools\34.0.0\;%ANDROID_HOME%\emulator\;%ANDROID_HOME%\tools\bin\;%ANDROID_HOME%\platform-tools\;%ANDROID_HOME%\tools\"
 ```
 
 ### Create emulator
 
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/a98fb98b-85c1-4663-beb0-950b202f6d8b)
 
+Via Device Manager in Android Studio, create your own emulator with a name.
 
 ### Start the emulator
+
+`emulator` is already set in system PATH, hence you can start the emulator via command line as below
+
+```powershell
+
+```
