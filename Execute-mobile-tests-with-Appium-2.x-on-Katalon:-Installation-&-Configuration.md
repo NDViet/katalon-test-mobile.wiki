@@ -29,6 +29,64 @@ Following: https://docs.katalon.com/katalon-studio/manage-projects/set-up-projec
 
 Following https://nodejs.org/en/download to download and install Node.js and NPM bundled.
 
-Ensure that once installed successfully, via commandline you can see its versions.
+Ensure that once installed successfully, on the command line you can see its versions.
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/77d87b45-5772-4b97-beb9-c0d33b9a2260)
+
+### Appium
+
+To download and install Appium globally via NPM, on the command line, run the following command
+
+`npm install -g appium`
+
+To check what's root directory where packages are installed globally by running the command `npm root -g`
+
+For example, by default Appium is installed globally to `C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium`
+
+In Windows, by default the user profile most be present in directory. In case, you want to install Appium in a dedicated folder. For example, I am using `C:\Softwares\appium` in below commands
+
+```powershell
+mkdir "C:\Softwares\appium"
+cd "C:\Softwares\appium"
+npm install appium
+```
+
+With those commands, `appium` is installed to `C:\Softwares\appium` instead of globally.
+
+In the System Environment variables, need to set
+
+```powershell
+setx /M APPIUM_HOME "C:\Softwares\appium"
+setx /M PATH "%PATH%;%APPIUM_HOME%\node_modules\.bin"
+```
+
+### Appium drivers
+
+#### Appium UiAutomator2 Driver
+
+The Appium UiAutomator2 Driver for Android native and web apps (via hybrid mode) is based on the Google UiAutomator framework. To learn more about Appium UiAutomator2 Driver, refer to the Appium repository on GitHub: [appium-uiautomator2-driver](https://github.com/appium/appium-uiautomator2-driver).
+
+To install the latest versions of the Appium UiAutomator2 driver, run the following command
+
+`appium driver install uiautomator2`
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/e933c6c3-db93-4d24-8dbf-371d576c252a)
+
+### Android Studio
+
+Download and install: https://developer.android.com/studio 
+
+While installing, select to download needed SDK, emulator, etc.
+
+In the System Environment variables, need to set
+
+```powershell
+setx /M ANDROID_HOME "C:\Users\%USERNAME%\AppData\Local\Android\Sdk"
+setx /M PATH "%PATH%;%ANDROID_HOME%\build-tools\34.0.0;%ANDROID_HOME%\emulator;%ANDROID_HOME%\platform-tools;%ANDROID_HOME%\tools;%ANDROID_HOME%\tools\bin
+```
+
+### Create emulator
+
+
+
+### Start the emulator
