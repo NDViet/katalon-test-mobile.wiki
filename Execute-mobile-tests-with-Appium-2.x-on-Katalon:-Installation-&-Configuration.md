@@ -37,7 +37,9 @@ Ensure that once installed successfully, on the command line you can see its ver
 
 To download and install Appium globally via NPM, on the command line, run the following command
 
-`npm install -g appium`
+```powershell
+npm install -g appium
+```
 
 To check what's root directory where packages are installed globally by running the command `npm root -g`
 
@@ -57,7 +59,8 @@ In the System Environment variables, need to set
 
 ```powershell
 setx /M APPIUM_HOME "C:\Softwares\appium"
-setx /M PATH "%PATH%;%APPIUM_HOME%\node_modules\.bin\"
+setx /M PATH "%PATH%; %APPIUM_HOME%\node_modules\.bin"
+refreshenv
 ```
 
 ### Appium drivers
@@ -68,7 +71,9 @@ The Appium UiAutomator2 Driver for Android native and web apps (via hybrid mode)
 
 To install the latest versions of the Appium UiAutomator2 driver, run the following command
 
-`appium driver install uiautomator2`
+```
+appium driver install uiautomator2
+```
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/e933c6c3-db93-4d24-8dbf-371d576c252a)
 
@@ -82,7 +87,8 @@ In the System Environment variables, need to set
 
 ```powershell
 setx /M ANDROID_HOME "C:\Users\%USERNAME%\AppData\Local\Android\Sdk"
-setx /M PATH "%PATH%;%ANDROID_HOME%\build-tools\34.0.0\;%ANDROID_HOME%\emulator\;%ANDROID_HOME%\tools\bin\;%ANDROID_HOME%\platform-tools\;%ANDROID_HOME%\tools\"
+setx /M PATH "%PATH%; %ANDROID_HOME%\build-tools\34.0.0; %ANDROID_HOME%\emulator; %ANDROID_HOME%\tools\bin; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools"
+refreshenv
 ```
 
 ### Create emulator
@@ -96,5 +102,21 @@ Via Device Manager in Android Studio, create your own emulator with a name.
 `emulator` is already set in system PATH, hence you can start the emulator via command line as below
 
 ```powershell
-
+emulator -avd <your_emulator_name>
 ```
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/9054578e-e654-4232-be04-203d9eb4d169)
+
+### Katalon Studio
+
+Configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile
+
+With `appium` installed globally, the path would be `C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium`
+
+With `appium` installed in a specific folder, for example it would be `C:\Softwares\appium\node_modules\appium`
+
+Now, you are able to run WebUI tests on emulator browser
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/64b8ded2-c76b-4a8c-8134-782f84555118)
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/fd6067fa-62af-446c-97ff-94fa3ae9748b)
