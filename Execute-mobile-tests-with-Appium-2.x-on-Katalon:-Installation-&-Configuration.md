@@ -58,9 +58,15 @@ With those commands, `appium` is installed to `C:\Softwares\appium` instead of g
 In the System Environment variables, need to set
 
 ```powershell
-setx /M APPIUM_HOME "C:\Softwares\appium"
-setx /M PATH "%PATH%; %APPIUM_HOME%\node_modules\.bin"
+setx /M APPIUM_HOME "C:\Softwares\appium\node_modules\appium"
+setx /M PATH "%PATH%; %APPIUM_HOME%\..\.bin"
 refreshenv
+```
+
+If you are using `appium` installed globally, just set
+
+```powershell
+setx /M APPIUM_HOME "C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium"
 ```
 
 ### Appium drivers
@@ -76,6 +82,14 @@ appium driver install uiautomator2
 ```
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/e933c6c3-db93-4d24-8dbf-371d576c252a)
+
+Get list drivers installed
+
+```
+appium driver list --installed
+```
+
+`appium driver list` for the list available support drivers.
 
 ### Android Studio
 
@@ -109,7 +123,7 @@ emulator -avd <your_emulator_name>
 
 ### Katalon Studio
 
-Configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile
+Configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile (By default, the value is getting from env `APPIUM_HOME`)
 
 With `appium` installed globally, the path would be `C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium`
 
@@ -119,4 +133,12 @@ Now, you are able to run WebUI tests on emulator browser
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/64b8ded2-c76b-4a8c-8134-782f84555118)
 
+Select the emulator that is connecting
+
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/fd6067fa-62af-446c-97ff-94fa3ae9748b)
+
+Execute the test on the emulator
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/ce5e5554-9e98-454a-97f0-3ee80ed1eafb)
+
+### Katalon Runtime Engine
