@@ -59,8 +59,8 @@ In the System Environment variables, need to set
 
 ```powershell
 setx /M APPIUM_HOME "C:\Softwares\appium\node_modules\appium"
+
 setx /M PATH "%PATH%; %APPIUM_HOME%\..\.bin"
-refreshenv
 ```
 
 If you are using `appium` installed globally, just set
@@ -95,14 +95,26 @@ appium driver list --installed
 
 Download and install: https://developer.android.com/studio 
 
-While installing, select to download needed SDK, emulator, etc.
+While installing, select to download the needed SDK, emulator, tools, etc.
 
-In the System Environment variables, need to set
+By default, the SDK will be installed to `C:\Users\%USERNAME%\AppData\Local\Android\Sdk`
+
+However, similar to Appium, we will change the SDK location to a shared directory, for example, `C:\Softwares\android\Sdk`
+
+You can change the SDK directory via `SDK Manager`
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/2f132829-728d-469d-a966-1fa03eb0b61c)
+
+Change the Android SDK Location if needed
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/554bf349-297b-4190-ace0-fe76b45ba2ab)
+
+Based on the SDK location, need to set in the System Environment variables
 
 ```powershell
-setx /M ANDROID_HOME "C:\Users\%USERNAME%\AppData\Local\Android\Sdk"
-setx /M PATH "%PATH%; %ANDROID_HOME%\build-tools\34.0.0; %ANDROID_HOME%\emulator; %ANDROID_HOME%\tools\bin; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools"
-refreshenv
+setx /M ANDROID_HOME "C:\Softwares\android\Sdk"
+
+setx /M PATH "%PATH%; %ANDROID_HOME%\build-tools\34.0.0; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools\bin; %ANDROID_HOME%\tools"
 ```
 
 ### Create emulator
