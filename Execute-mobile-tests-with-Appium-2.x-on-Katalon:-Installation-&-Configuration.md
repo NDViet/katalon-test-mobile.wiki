@@ -81,7 +81,7 @@ With those commands, `appium` is installed to `D:\MobileTesting\appium`.
 In the System Environment, `APPIUM_HOME` variables need to be set
 
 ```powershell
-setx /M APPIUM_HOME "D:\MobileTesting\appium\node_modules\appium"
+Powershell -Command 'setx -m APPIUM_HOME \"D:\MobileTesting\appium\node_modules\appium\"'
 ```
 
 _Note: Anytime you set a new system environment, you need to open a new command-line shell to take a new env update._
@@ -101,7 +101,7 @@ appium driver install uiautomator2
 If you get an error while installing, let's follow the instructions to set a system environment `APPIUM_SKIP_CHROMEDRIVER_INSTALL` is `true`
 
 ```powershell
-setx /M APPIUM_SKIP_CHROMEDRIVER_INSTALL "true"
+Powershell -Command 'setx -m APPIUM_SKIP_CHROMEDRIVER_INSTALL true'
 ```
 
 Get list drivers installed
@@ -134,20 +134,26 @@ Change the Android SDK Location if needed
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/8d4594e6-8570-47cf-87e9-8c078aca30bf)
 
+In Android SDK Tools, ensure that these fundamental things are installed.
+
+- Android SDK Command-line Tools (latest)
+- Android Emulator
+- Android SDK Platform-Tools
+
 Based on the SDK location, we need to set in the System Environment variable `ANDROID_HOME` and add `PATH`
 
 ```powershell
-setx /M ANDROID_HOME "D:\MobileTesting\android\Sdk"
+Powershell -Command 'setx -m ANDROID_HOME \"D:\MobileTesting\android\Sdk\"'
 ```
 
 ```powershell
-setx /M PATH "%PATH%; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools; %ANDROID_HOME%\tools\bin"
+Powershell -Command 'setx -m Path \"$env:Path; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\cmdline-tools\latest\bin\; \"'
 ```
 
 To see the current PATH in the system variables
 
 ```powershell
-echo $Env:Path
+Powershell -Command 'echo $env:Path'
 ```
 
 ### Create emulator
@@ -183,5 +189,22 @@ Select the emulator that is connecting
 Execute the test on the emulator
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/ce5e5554-9e98-454a-97f0-3ee80ed1eafb)
+
+If you face an error related to `No Chromedriver found that can automate Chrome '<chrome_version>'`. Refer to: https://docs.katalon.com/katalon-studio/troubleshooting/troubleshoot-mobile-automated-testing/no-chromedriver-found-that-can-automate-chrome-chrome_version
+
+Create a directory for Chrome driver if it is not present yet
+
+```powershell
+Powershell -Command 'mkdir $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win'
+```
+
+Download the particular Chome driver version needed for that directory. Link for Chrome driver in section [References](#References). For example
+
+```powershell
+Powershell -Command 'cd $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win'
+curl https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_win32.zip -o chromedriver_113.zip
+Expand-Archive -Froce .\chromedriver_113.zip -DestinationPath .\
+rm .\chromedriver_113.zip
+```
 
 ### Katalon Runtime Engine
