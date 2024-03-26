@@ -240,7 +240,7 @@ Download the particular Chome driver version needed for that directory. Link for
 ```powershell
 Powershell -Command 'cd $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win'
 curl https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_win32.zip -o chromedriver_113.zip
-Expand-Archive -Froce .\chromedriver_113.zip -DestinationPath .\
+Expand-Archive -Force .\chromedriver_113.zip -DestinationPath .\
 rm .\chromedriver_113.zip
 ```
 
