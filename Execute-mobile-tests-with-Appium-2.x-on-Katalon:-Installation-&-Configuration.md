@@ -20,8 +20,33 @@ Following: https://docs.katalon.com/katalon-studio/manage-projects/set-up-projec
 ## Requirements
 
 - KSE (Katalon Studio Enterprise) & KRE (Katalon Runtime Engine) version 9.1.0 onwards.
-- [Node.js](https://nodejs.org/en/). Recommend: the latest [Node.js LTS](https://nodejs.org/en/download) (Long-term support) v20.11.1
+- [Node.js](https://nodejs.org/en/). Recommend: the latest [Node.js LTS](https://nodejs.org/en/download) (Long-term support)
 - [Node Package Manager (NPM)](https://www.npmjs.com/). This is usually bundled with Node.js
+
+## Systems
+
+The procedures tested on
+- OS: Windows 10, 11
+- Command-line shell: Windows PowerShell
+- Nodejs: v20.11.1
+- NPM: v10.2.4
+- JDK: 11+
+- Android SDK 34
+- Appium: v2.5.1
+- UiAutomator2 driver: v3.0.4
+- Chrome driver: v113+
+
+## References
+
+Chrome drivers download
+- v114 backwards: https://chromedriver.storage.googleapis.com/index.html
+- v115 onwards: https://googlechromelabs.github.io/chrome-for-testing/
+
+Appium:
+- UiAutomator2: https://github.com/appium/appium-uiautomator2-driver
+- Inspector: https://github.com/appium/appium-inspector
+- https://appium.io/docs/en/latest/ecosystem/
+
 
 ## Installation & Configuration
 
@@ -29,9 +54,7 @@ Following: https://docs.katalon.com/katalon-studio/manage-projects/set-up-projec
 
 Following https://nodejs.org/en/download to download and install Node.js and NPM bundled.
 
-Ensure that once installed successfully, on the command line you can see its versions.
-
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/77d87b45-5772-4b97-beb9-c0d33b9a2260)
+Ensure that once installed successfully, you can see its versions on the command line.
 
 ### Appium
 
@@ -45,29 +68,23 @@ To check what's root directory where packages are installed globally by running 
 
 For example, by default Appium is installed globally to `C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium`
 
-In Windows, by default the user profile most be present in directory. In case, you want to install Appium in a dedicated folder. For example, I am using `C:\Softwares\appium` in below commands
+Now, we set up a shared directory with Appium for other users are able to use
 
 ```powershell
-mkdir "C:\Softwares\appium"
-cd "C:\Softwares\appium"
+mkdir "D:\MobileTesting\appium"
+cd "D:\MobileTesting\appium"
 npm install appium
 ```
 
-With those commands, `appium` is installed to `C:\Softwares\appium` instead of globally.
+With those commands, `appium` is installed to `D:\MobileTesting\appium`.
 
-In the System Environment variables, need to set
-
-```powershell
-setx /M APPIUM_HOME "C:\Softwares\appium\node_modules\appium"
-
-setx /M PATH "%PATH%; %APPIUM_HOME%\..\.bin"
-```
-
-If you are using `appium` installed globally, just set
+In the System Environment, `APPIUM_HOME` variables need to be set
 
 ```powershell
-setx /M APPIUM_HOME "C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium"
+setx /M APPIUM_HOME "D:\MobileTesting\appium\node_modules\appium"
 ```
+
+_Note: Anytime you set a new system environment, you need to open a new command-line shell to take a new env update._
 
 ### Appium drivers
 
@@ -81,7 +98,11 @@ To install the latest versions of the Appium UiAutomator2 driver, run the follow
 appium driver install uiautomator2
 ```
 
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/e933c6c3-db93-4d24-8dbf-371d576c252a)
+If you get an error while installing, let's follow the instructions to set a system environment `APPIUM_SKIP_CHROMEDRIVER_INSTALL` is `true`
+
+```powershell
+setx /M APPIUM_SKIP_CHROMEDRIVER_INSTALL "true"
+```
 
 Get list drivers installed
 
@@ -89,7 +110,7 @@ Get list drivers installed
 appium driver list --installed
 ```
 
-`appium driver list` for the list available support drivers.
+`appium driver list` for the list of available support drivers.
 
 ### Android Studio
 
@@ -99,7 +120,11 @@ While installing, select to download the needed SDK, emulator, tools, etc.
 
 By default, the SDK will be installed to `C:\Users\%USERNAME%\AppData\Local\Android\Sdk`
 
-However, similar to Appium, we will change the SDK location to a shared directory, for example, `C:\Softwares\android\Sdk`
+However, similar to Appium, we will change the SDK location to a shared directory, for example, `D:\MobileTesting\android\Sdk`
+
+```powershell
+mkdir D:\MobileTesting\android\Sdk
+```
 
 You can change the SDK directory via `SDK Manager`
 
@@ -107,14 +132,14 @@ You can change the SDK directory via `SDK Manager`
 
 Change the Android SDK Location if needed
 
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/554bf349-297b-4190-ace0-fe76b45ba2ab)
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/8d4594e6-8570-47cf-87e9-8c078aca30bf)
 
-Based on the SDK location, need to set in the System Environment variables
+Based on the SDK location, need to set in the System Environment variable `ANDROID_HOME` and add `PATH`
 
 ```powershell
-setx /M ANDROID_HOME "C:\Softwares\android\Sdk"
+setx /M ANDROID_HOME "D:\MobileTesting\android\Sdk"
 
-setx /M PATH "%PATH%; %ANDROID_HOME%\build-tools\34.0.0; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools\bin; %ANDROID_HOME%\tools"
+setx /M PATH "%PATH%; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools; %ANDROID_HOME%\tools\bin"
 ```
 
 ### Create emulator
@@ -125,7 +150,7 @@ Via Device Manager in Android Studio, create your own emulator with a name.
 
 ### Start the emulator
 
-`emulator` is already set in system PATH, hence you can start the emulator via command line as below
+`emulator` is already set in the system PATH, you can start the emulator via the command line as below
 
 ```powershell
 emulator -avd <your_emulator_name>
@@ -135,13 +160,11 @@ emulator -avd <your_emulator_name>
 
 ### Katalon Studio
 
-Configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile (By default, the value is getting from env `APPIUM_HOME`)
+By default, the `Appium Directory` in Katalon will refer to system env `APPIUM_HOME`
 
-With `appium` installed globally, the path would be `C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium`
+You can configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile
 
-With `appium` installed in a specific folder, for example it would be `C:\Softwares\appium\node_modules\appium`
-
-Now, you are able to run WebUI tests on emulator browser
+Now, you can run WebUI tests on the emulator browser
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/64b8ded2-c76b-4a8c-8134-782f84555118)
 
