@@ -165,6 +165,12 @@ To see the current PATH in the system variables
 Powershell -Command 'echo $env:Path'
 ```
 
+In summary, below are all system variables already set following the above steps.
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/9603d66d-ba23-47ac-b8ad-9a44af34f2cf)
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/666ccfce-5260-4fce-8f91-d563c47ea3de)
+
 ### Create emulator
 
 Via Device Manager in Android Studio, create your emulator with a name.
@@ -231,18 +237,35 @@ Execute the test on the emulator
 
 If you face an error related to `No Chromedriver found that can automate Chrome '<chrome_version>'`. Refer to: https://docs.katalon.com/katalon-studio/troubleshooting/troubleshoot-mobile-automated-testing/no-chromedriver-found-that-can-automate-chrome-chrome_version
 
-Create a directory for Chrome driver if it is not present yet
+Create a directory for the Chrome driver if it is not present yet
 
 ```powershell
 Powershell -Command 'mkdir $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win'
 ```
 
-Download the particular Chome driver version needed for that directory. Link for Chrome driver in section [References](#References). For example
+Navigate to that directory in terminal
 
 ```powershell
 cd $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win
+```
+
+> PS D:\MobileTesting\appium\node_modules\appium\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win
+
+Download the particular Chome driver version needed for that directory. Link for Chrome driver in section [References](#References). For example
+
+```powershell
 curl https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_win32.zip -o chromedriver_113.zip
+```
+
+Extract the downloaded zip file
+
+```powershell
 Expand-Archive -Force .\chromedriver_113.zip -DestinationPath .\
+```
+
+Remove the zip file after extracting done
+
+```powershell
 rm .\chromedriver_113.zip
 ```
 
