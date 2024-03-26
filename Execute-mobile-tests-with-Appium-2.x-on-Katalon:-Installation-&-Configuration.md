@@ -30,7 +30,7 @@ The procedures tested on
 - Command-line shell: Windows PowerShell
 - Nodejs: v20.11.1
 - NPM: v10.2.4
-- JDK: 11+
+- JDK: 17+
 - Android SDK 34
 - Appium: v2.5.1
 - UiAutomator2 driver: v3.0.4
@@ -130,9 +130,9 @@ You can change the SDK directory via `SDK Manager`
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/2f132829-728d-469d-a966-1fa03eb0b61c)
 
-Change the Android SDK Location if needed
+Change the Android SDK Location to the shared directory
 
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/8d4594e6-8570-47cf-87e9-8c078aca30bf)
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/94fc461e-2f4f-4a7e-a43b-54282016c7d5)
 
 In Android SDK Tools, ensure that these fundamental things are installed.
 
@@ -147,7 +147,7 @@ Powershell -Command 'setx -m ANDROID_HOME \"D:\MobileTesting\android\Sdk\"'
 ```
 
 ```powershell
-Powershell -Command 'setx -m Path \"$env:Path; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\cmdline-tools\latest\bin\; \"'
+Powershell -Command 'setx -m Path \"$env:Path; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\cmdline-tools\latest\bin\; %ANDROID_HOME%\tools; %ANDROID_HOME%\tools\bin; \"'
 ```
 
 To see the current PATH in the system variables
@@ -158,16 +158,40 @@ Powershell -Command 'echo $env:Path'
 
 ### Create emulator
 
+Via Device Manager in Android Studio, create your emulator with a name.
+
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/a98fb98b-85c1-4663-beb0-950b202f6d8b)
 
-Via Device Manager in Android Studio, create your emulator with a name.
+Or, you can create the emulator via the SDK command-line tools as below
+
+- Download image Android-API version, replace your needed API version
+
+```powersheel
+sdkmanager --install "system-images;android-34;google_apis_playstore;x86_64"
+```
+
+To see list of `system-images` are available via
+
+```powershell
+sdkmanager --list | Select-String -Pattern "system-images"
+```
+
+- Create an emulator
+
+```powershell
+avdmanager --verbose create avd --force --name "test-emulator-1" --package "system-images;android-34;google_apis_playstore;x86_64" --tag "google_apis_playstore" --abi "x86_64" --device "pixel_8"
+```
+
+To see the list of available devices for creation `avdmanager list device`
+
+Default emulator configs location `C:\Users\%USERNAME%\.android\avd\test-emulator-1.avd\config.ini`. You are able to config your emulator further.
 
 ### Start the emulator
 
-`emulator` is already set in the system PATH, you can start the emulator via the command line as below
+`emulator` is already set in the system PATH, you can start the emulator via the command line with input `@emulator_name`. For example:
 
 ```powershell
-emulator -avd <your_emulator_name>
+emulator @test-emulator-1
 ```
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/9054578e-e654-4232-be04-203d9eb4d169)
