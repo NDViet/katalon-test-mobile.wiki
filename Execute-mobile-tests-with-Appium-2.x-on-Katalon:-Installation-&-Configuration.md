@@ -186,6 +186,12 @@ To see the list of available devices for creation `avdmanager list device`
 
 Default emulator configs location `C:\Users\%USERNAME%\.android\avd\test-emulator-1.avd\config.ini`. You are able to config your emulator further.
 
+Get list of emulators created
+
+```powershell
+avdmanager list avd
+```
+
 ### Start the emulator
 
 `emulator` is already set in the system PATH, you can start the emulator via the command line with input `@emulator_name`. For example:
