@@ -107,7 +107,7 @@ Powershell -Command 'setx -m APPIUM_SKIP_CHROMEDRIVER_INSTALL true'
 If your server is used by multiple users, and `npm` of your user profile is not present in `PATH`, the command `appium` was not found. You can use `appium` belongs to `APPIUM_HOME`
 
 ```powershell
-Powershell -Command 'cd $env:APPIUM_HOME\..\.bin'
+cd $env:APPIUM_HOME\..\.bin
 .\appium driver install uiautomator2
 ```
 
@@ -238,7 +238,7 @@ Powershell -Command 'mkdir $env:APPIUM_HOME\node_modules\appium-uiautomator2-dri
 Download the particular Chome driver version needed for that directory. Link for Chrome driver in section [References](#References). For example
 
 ```powershell
-Powershell -Command 'cd $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win'
+cd $env:APPIUM_HOME\node_modules\appium-uiautomator2-driver\node_modules\appium-chromedriver\chromedriver\win
 curl https://chromedriver.storage.googleapis.com/113.0.5672.63/chromedriver_win32.zip -o chromedriver_113.zip
 Expand-Archive -Force .\chromedriver_113.zip -DestinationPath .\
 rm .\chromedriver_113.zip
