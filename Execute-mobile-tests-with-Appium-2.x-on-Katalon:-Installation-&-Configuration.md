@@ -45,8 +45,11 @@ Chrome drivers download
 Appium:
 - UiAutomator2: https://github.com/appium/appium-uiautomator2-driver
 - Inspector: https://github.com/appium/appium-inspector
-- https://appium.io/docs/en/latest/ecosystem/
+- Ecosystem: https://appium.io/docs/en/latest/ecosystem/
 
+Android Studio:
+- https://developer.android.com/studio
+- SDK Tools: https://developer.android.com/tools
 
 ## Installation & Configuration
 
@@ -68,7 +71,7 @@ To check what's root directory where packages are installed globally by running 
 
 For example, by default Appium is installed globally to `C:\Users\%USERNAME%\AppData\Roaming\npm\node_modules\appium`
 
-Now, we set up a shared directory with Appium for other users are able to use
+Now, we set up a shared directory with Appium so other users can use it. This also makes the tools independent of particular user profiles.
 
 ```powershell
 mkdir "D:\MobileTesting\appium"
@@ -98,17 +101,10 @@ To install the latest versions of the Appium UiAutomator2 driver, run the follow
 appium driver install uiautomator2
 ```
 
-If you get an error while installing, let's follow the instructions to set a system environment `APPIUM_SKIP_CHROMEDRIVER_INSTALL` is `true`
+**Note**: If you get an error while installing, let's follow the instructions to set a system environment `APPIUM_SKIP_CHROMEDRIVER_INSTALL` is `true`
 
 ```powershell
 Powershell -Command 'setx -m APPIUM_SKIP_CHROMEDRIVER_INSTALL true'
-```
-
-If your server is used by multiple users, and `npm` of your user profile is not present in `PATH`, the command `appium` was not found. You can use `appium` belongs to `APPIUM_HOME`
-
-```powershell
-cd $env:APPIUM_HOME\..\.bin
-.\appium driver install uiautomator2
 ```
 
 Get list drivers installed
@@ -119,33 +115,39 @@ appium driver list --installed
 
 `appium driver list` for the list of available support drivers.
 
+**Note**: If your server is used by multiple users, and `npm` of your user profile is not present in `PATH`, the command `appium` was not found. You can use `appium` in the `APPIUM_HOME`
+
+```powershell
+cd $env:APPIUM_HOME\..\.bin
+.\appium driver install uiautomator2
+.\appium driver list --installed
+```
+
 ### Android Studio
 
-Download and install: https://developer.android.com/studio 
+Download and install the latest version that you can find.
 
-While installing, select to download the needed SDK, emulator, tools, etc.
+By default, Android SDK will be installed to `C:\Users\%USERNAME%\AppData\Local\Android\Sdk`
 
-By default, the SDK will be installed to `C:\Users\%USERNAME%\AppData\Local\Android\Sdk`
-
-However, similar to Appium, we will change the SDK location to a shared directory, for example, `D:\MobileTesting\android\Sdk`
+However, similar to Appium, we will change the SDK location to a shared directory. For example, `D:\MobileTesting\android\Sdk` to make it independent from particular user profiles.
 
 ```powershell
 mkdir D:\MobileTesting\android\Sdk
 ```
 
-You can change the SDK directory via `SDK Manager`
+While installing, configure the SDK location, and ensure that these fundamental tools are selected for installation.
+
+- Android SDK Command-line Tools (latest)
+- Android Emulator
+- Android SDK Platform-Tools
+
+**Note**: If you have done the installation before using the default SDK location, You can change the SDK directory via `SDK Manager` as the following steps
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/2f132829-728d-469d-a966-1fa03eb0b61c)
 
 Change the Android SDK Location to the shared directory
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/94fc461e-2f4f-4a7e-a43b-54282016c7d5)
-
-In Android SDK Tools, ensure that these fundamental things are installed.
-
-- Android SDK Command-line Tools (latest)
-- Android Emulator
-- Android SDK Platform-Tools
 
 Based on the SDK location, we need to set in the System Environment variable `ANDROID_HOME` and add `PATH`
 
