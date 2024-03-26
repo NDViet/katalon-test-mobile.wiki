@@ -134,19 +134,27 @@ Change the Android SDK Location if needed
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/8d4594e6-8570-47cf-87e9-8c078aca30bf)
 
-Based on the SDK location, need to set in the System Environment variable `ANDROID_HOME` and add `PATH`
+Based on the SDK location, we need to set in the System Environment variable `ANDROID_HOME` and add `PATH`
 
 ```powershell
 setx /M ANDROID_HOME "D:\MobileTesting\android\Sdk"
+```
 
+```powershell
 setx /M PATH "%PATH%; %ANDROID_HOME%\emulator; %ANDROID_HOME%\platform-tools; %ANDROID_HOME%\tools; %ANDROID_HOME%\tools\bin"
+```
+
+To see the current PATH in the system variables
+
+```powershell
+echo $Env:Path
 ```
 
 ### Create emulator
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/a98fb98b-85c1-4663-beb0-950b202f6d8b)
 
-Via Device Manager in Android Studio, create your own emulator with a name.
+Via Device Manager in Android Studio, create your emulator with a name.
 
 ### Start the emulator
 
