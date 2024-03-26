@@ -104,6 +104,13 @@ If you get an error while installing, let's follow the instructions to set a sys
 Powershell -Command 'setx -m APPIUM_SKIP_CHROMEDRIVER_INSTALL true'
 ```
 
+If your server is used by multiple users, and `npm` of your user profile is not present in `PATH`, the command `appium` was not found. You can use `appium` belongs to `APPIUM_HOME`
+
+```powershell
+Powershell -Command 'cd $env:APPIUM_HOME\..\.bin'
+.\appium driver install uiautomator2
+```
+
 Get list drivers installed
 
 ```
