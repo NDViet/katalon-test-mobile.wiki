@@ -28,12 +28,13 @@ Following: https://docs.katalon.com/katalon-studio/manage-projects/set-up-projec
 The procedures tested on
 - OS: Windows 10, 11
 - Command-line shell: Windows PowerShell
-- Nodejs: v20.11.1
-- NPM: v10.2.4
+- Nodejs: v20.11.1+
+- NPM: v10.2.4+
 - JDK: 17+
-- Android SDK 34
-- Appium: v2.5.1
-- UiAutomator2 driver: v3.0.4
+- Android Studio: v2023.2.1+
+- Appium: v2.5.1+
+- Katalon: v9.3.2+
+- UiAutomator2 driver: v3.0.4+
 - Chrome driver: v113+
 
 ## References
@@ -95,11 +96,14 @@ _Note: Anytime you set a new system environment, you need to open a new command-
 
 The Appium UiAutomator2 Driver for Android native and web apps (via hybrid mode) is based on the Google UiAutomator framework. To learn more about Appium UiAutomator2 Driver, refer to the Appium repository on GitHub: [appium-uiautomator2-driver](https://github.com/appium/appium-uiautomator2-driver).
 
-To install the latest versions of the Appium UiAutomator2 driver, run the following command
+To install the latest versions of the Appium UiAutomator2 driver to the `APPIUM_HOME`, run the following command
 
+```powershell
+cd $env:APPIUM_HOME\..\.bin
+.\appium driver install uiautomator2
 ```
-appium driver install uiautomator2
-```
+
+> D:\MobileTesting\appium\node_modules\\.bin
 
 **Note**: If you get an error while installing, let's follow the instructions to set a system environment `APPIUM_SKIP_CHROMEDRIVER_INSTALL` is `true`
 
@@ -116,12 +120,6 @@ appium driver list --installed
 `appium driver list` for the list of available support drivers.
 
 **Note**: If your server is used by multiple users, and `npm` of your user profile is not present in `PATH`, the command `appium` was not found. You can use `appium` in the `APPIUM_HOME`
-
-```powershell
-cd $env:APPIUM_HOME\..\.bin
-.\appium driver install uiautomator2
-.\appium driver list --installed
-```
 
 ### Android Studio
 
