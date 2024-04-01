@@ -88,7 +88,9 @@ In the System Environment, `APPIUM_HOME` variables need to be set
 Powershell -Command 'setx -m APPIUM_HOME \"D:\MobileTesting\appium\node_modules\appium\"'
 ```
 
-_Note: Anytime you set a new system environment, you need to open a new command-line shell to take a new env update._
+Notes:
+- `setx -m` requires `Run as Administrator`
+- Anytime you set a new system environment, you need to open a new command-line shell to take a new env update.
 
 ### Appium drivers
 
