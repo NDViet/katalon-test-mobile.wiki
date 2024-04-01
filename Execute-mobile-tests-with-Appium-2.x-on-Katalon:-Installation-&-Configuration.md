@@ -217,25 +217,9 @@ emulator @test-emulator-1
 
 ![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/9054578e-e654-4232-be04-203d9eb4d169)
 
-### Katalon Studio
+### Configure Chrome driver for Appium
 
-By default, the `Appium Directory` in Katalon will refer to system env `APPIUM_HOME`
-
-You can configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile
-
-Now, you can run WebUI tests on the emulator browser
-
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/64b8ded2-c76b-4a8c-8134-782f84555118)
-
-Select the emulator that is connecting
-
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/fd6067fa-62af-446c-97ff-94fa3ae9748b)
-
-Execute the test on the emulator
-
-![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/ce5e5554-9e98-454a-97f0-3ee80ed1eafb)
-
-If you face an error related to `No Chromedriver found that can automate Chrome '<chrome_version>'`. Refer to: https://docs.katalon.com/katalon-studio/troubleshooting/troubleshoot-mobile-automated-testing/no-chromedriver-found-that-can-automate-chrome-chrome_version
+This is needed if you are testing with a backward Chrome version that Chromedriver is not downloaded automatically.
 
 Create a directory for the Chrome driver if it is not present yet
 
@@ -268,5 +252,25 @@ Remove the zip file after extracting done
 ```powershell
 rm .\chromedriver_113.zip
 ```
+
+### Katalon Studio
+
+By default, the `Appium Directory` in Katalon will refer to system env `APPIUM_HOME`
+
+You can configure the `Appium Directory` in Window > Katalon Studio Preferences > Katalon > Mobile
+
+Now, you can run WebUI tests on the emulator browser
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/64b8ded2-c76b-4a8c-8134-782f84555118)
+
+Select the emulator that is connecting
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/fd6067fa-62af-446c-97ff-94fa3ae9748b)
+
+Execute the test on the emulator
+
+![image](https://github.com/NDViet/katalon-test-mobile/assets/23253546/ce5e5554-9e98-454a-97f0-3ee80ed1eafb)
+
+If you face an error related to `No Chromedriver found that can automate Chrome '<chrome_version>'`. Refer to: https://docs.katalon.com/katalon-studio/troubleshooting/troubleshoot-mobile-automated-testing/no-chromedriver-found-that-can-automate-chrome-chrome_version
 
 ### Katalon Runtime Engine
