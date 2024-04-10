@@ -362,6 +362,11 @@ D:\MobileTesting\katalon\Katalon_Studio_Engine_Windows_64-9.3.2\katalonc.exe ^
 ```
 
 Notes:
-- By default, the emulator runs on port `5554`. In case there are multiple emulators are running in the same host, those would run on different ports.
-- In Katalon, it will detect list of emulators with naming convention `emulator-<port>`.
-So, with the static value in command `-deviceId="emulator-5554"`, ensure the first emulator is running in the host.
+
+Check list emulator deviceId via `adb` command
+
+```Bash
+adb devices
+```
+
+List useful `adb` commands: https://gist.github.com/Pulimet/5013acf2cd5b28e55036c82c91bd56d8
